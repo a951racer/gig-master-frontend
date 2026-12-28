@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { userDisplayName } from '../constants/users'
 import { useBand } from '../auth/BandContext'
 import { setCurrentBandId } from '../api/axiosInstance'
+import { canCopySongs } from '../auth/canCopySongs'
 
 // Core links available to any band member. These pages require a current band
 // to load their data, which the pages themselves handle.
@@ -44,6 +45,7 @@ export default function NavBar() {
 
   const isBandAdmin = Boolean(currentBand?.isAdmin)
   const isSystemAdmin = role === 'system_administrator'
+  const showCopySongs = canCopySongs({ role, bands })
 
   // Bands arrive in JWT membership order; sort the switcher alphabetically by name.
   const sortedBands = [...bands].sort((a, b) =>
@@ -67,6 +69,13 @@ export default function NavBar() {
             {label}
           </Link>
         ))}
+
+        {/* Copy Songs: system admins, or admins of two or more bands. */}
+        {showCopySongs && (
+          <Link to="/copy-songs" className={linkClass(pathname.startsWith('/copy-songs'))}>
+            Copy Songs
+          </Link>
+        )}
 
         {/* Band-admin link: only when the current band is administered by the user. */}
         {isBandAdmin && (

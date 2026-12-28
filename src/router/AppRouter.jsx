@@ -38,6 +38,9 @@ const JoinRequestQueuePage = lazy(() => import('../pages/band-admin/JoinRequestQ
 const BandGenreEditorPage = lazy(() => import('../pages/band-admin/BandGenreEditorPage'))
 const InvitesPage = lazy(() => import('../pages/band-admin/InvitesPage'))
 
+// Copy Songs (system admins or admins of 2+ bands; page self-gates)
+const CopySongsPage = lazy(() => import('../pages/copy-songs/CopySongsPage'))
+
 // Public invite-accept landing page
 const AcceptInvitePage = lazy(() => import('../pages/invites/AcceptInvitePage'))
 
@@ -162,6 +165,9 @@ export default function AppRouter() {
               <Route path="/bands/new" element={<ProtectedRoute><CreateBandPage /></ProtectedRoute>} />
               <Route path="/bands/join" element={<ProtectedRoute><JoinBandPage /></ProtectedRoute>} />
               <Route path="/bands/requests" element={<ProtectedRoute><JoinRequestsPage /></ProtectedRoute>} />
+
+              {/* Copy Songs between bands */}
+              <Route path="/copy-songs" element={<ProtectedRoute><CopySongsPage /></ProtectedRoute>} />
 
               {/* Band-admin routes (pages self-gate on currentBand.isAdmin) */}
               <Route path="/band-admin" element={<ProtectedRoute><BandAdminPage /></ProtectedRoute>}>

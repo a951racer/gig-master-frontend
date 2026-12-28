@@ -182,6 +182,35 @@ describe('NavBar', () => {
     })
   })
 
+  describe('Copy Songs link visibility', () => {
+    const admin = (id) => ({ id, name: `Band ${id}`, isAdmin: true })
+    const member = (id) => ({ id, name: `Band ${id}`, isAdmin: false })
+    function renderWith(bands, role = 'user') {
+      setBand({ bands, role, currentBand: bands[0] ?? null, hasNoBand: bands.length === 0 })
+      renderNavBar()
+    }
+    it('shows for a system administrator with no bands', () => {
+      renderWith([], 'system_administrator')
+      expect(screen.getByRole('link', { name: 'Copy Songs' })).toHaveAttribute('href', '/copy-songs')
+    })
+    it('shows for a user who administers two bands', () => {
+      renderWith([admin('b1'), admin('b2')])
+      expect(screen.getByRole('link', { name: 'Copy Songs' })).toHaveAttribute('href', '/copy-songs')
+    })
+    it('hides for one admin band plus a member-only band', () => {
+      renderWith([admin('b1'), member('b2')])
+      expect(screen.queryByRole('link', { name: 'Copy Songs' })).not.toBeInTheDocument()
+    })
+    it('hides for a user with a single admin band', () => {
+      renderWith([admin('b1')])
+      expect(screen.queryByRole('link', { name: 'Copy Songs' })).not.toBeInTheDocument()
+    })
+    it('hides for a plain member', () => {
+      renderWith([member('b1')])
+      expect(screen.queryByRole('link', { name: 'Copy Songs' })).not.toBeInTheDocument()
+    })
+  })
+
   describe('switching the active band', () => {
     it('calls setCurrentBand and setCurrentBandId with the selected id', () => {
       const setCurrentBand = vi.fn()
